@@ -1,0 +1,47 @@
+﻿@model List<PetCare.Models.Mascota>
+
+@{
+    ViewData["Title"] = "Listado de Mascotas";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<p>
+    <a asp-action="Crear" class="btn btn-primary">Registrar nueva mascota</a>
+</p>
+
+@if (Model == null || Model.Count == 0)
+{
+    <p>No hay mascotas registradas.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Especie</th>
+                <th>Raza</th>
+                <th>Edad</th>
+                <th>Dueño</th>
+                <th>Teléfono</th>
+                <th>Fecha ingreso</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var m in Model)
+            {
+                <tr>
+                    <td>@m.Nombre</td>
+                    <td>@m.Especie</td>
+                    <td>@m.Raza</td>
+                    <td>@m.Edad</td>
+                    <td>@m.NombreDueno</td>
+                    <td>@m.TelefonoDueno</td>
+                    <td>@m.FechaIngreso.ToShortDateString()</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
